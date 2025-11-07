@@ -1,0 +1,5 @@
+[
+  { "name": "Handwoven Basket", "price": 25, "image": "/images/handwoven_basket.webp" },
+  { "name": "Tribal Jewelry", "price": 40, "image": "/images/tribal_jewellery.jpg" },
+  { "name": "Wooden Carving", "price": 60, "image": "/images/wooden_carvings.webp" }
+]

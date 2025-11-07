@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tribal Handicrafts Platform</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header>
+    <h1>🌿 Tribal Handicrafts Platform</h1>
+    <p>Supporting Tribal Artisans & Preserving Heritage</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#roles">Roles</a>
+    <a href="#about">About</a>
+  </nav>
+
+  <div class="cart-icon" onclick="openCart()">
+    🛒 <span class="cart-count" id="cartCount">0</span>
+  </div>
+
+  <div class="container" id="home">
+    <h2>Welcome</h2>
+    <p>Discover authentic, handcrafted items made by skilled tribal artisans. Every purchase supports livelihoods and preserves cultural traditions.</p>
+  </div>
+
+  <div class="container">
+    <input type="search" id="searchBar" placeholder="Search products..." onkeyup="searchProducts()">
+  </div>
+
+  <div class="container" id="products">
+    <h2>Featured Handicrafts</h2>
+    <div class="grid" id="productGrid">
+      <!-- Filled by script.js (fetch from products.json) -->
+    </div>
+  </div>
+
+  <div class="container" id="roles">
+    <h2>Platform Roles</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Admin</h3>
+        <p>Manage content, monitor transactions, and resolve issues.</p>
+      </div>
+      <div class="card">
+        <h3>Artisan</h3>
+        <p>Create and update product listings, manage orders, and communicate with customers.</p>
+      </div>
+      <div class="card">
+        <h3>Customer</h3>
+        <p>Explore and purchase handcrafted items, provide reviews, and join promotions.</p>
+      </div>
+      <div class="card">
+        <h3>Cultural Consultant</h3>
+        <p>Ensure cultural authenticity and accurate representation of crafts.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="about">
+    <h2>About Us</h2>
+    <p>This platform connects tribal artisans with the world, enabling them to earn a livelihood while keeping their heritage alive. Every product tells a story of tradition, skill, and sustainability.</p>
+  </div>
+
+  <footer>
+    <p>© 2025 Tribal Handicrafts Platform | Empowering Artisans</p>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeCart()">&times;</span>
+      <h2>Your Cart</h2>
+      <ul id="cartItems"></ul>
+      <p>Total: $<span id="cartTotal">0</span></p>
+      <button onclick="openCheckout()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeCheckout()">&times;</span>
+      <h2>Checkout</h2>
+      <form id="paymentForm">
+        <label><input type="radio" name="payment" value="UPI" required> UPI</label><br>
+        <label><input type="radio" name="payment" value="NetBanking"> Net Banking</label><br>
+        <label><input type="radio" name="payment" value="Card"> Credit/Debit Card</label><br>
+        <label><input type="radio" name="payment" value="COD"> Cash on Delivery</label><br><br>
+        <button type="submit">Confirm Payment</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

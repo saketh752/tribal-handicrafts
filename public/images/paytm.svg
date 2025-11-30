@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="140" height="44">
+	<rect width="200" height="60" rx="8" fill="#fff"/>
+	<g font-family="Arial" font-weight="700" font-size="30" fill="#0033a0">
+		<text x="12" y="40">Pay</text>
+		<text x="82" y="40" fill="#00a3e0">tm</text>
+	</g>
+</svg>

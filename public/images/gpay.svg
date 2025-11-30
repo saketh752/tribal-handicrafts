@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="140" height="44">
+	<rect width="200" height="60" rx="8" fill="#fff"/>
+	<g font-family="Arial" font-weight="700" font-size="28" fill="#202124">
+		<text x="12" y="40">Google</text>
+		<text x="120" y="40" fill="#4285F4">P</text>
+		<text x="136" y="40" fill="#DB4437">a</text>
+		<text x="152" y="40" fill="#F4B400">y</text>
+	</g>
+</svg>

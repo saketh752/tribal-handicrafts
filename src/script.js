@@ -17,13 +17,24 @@ async function loadProducts() {
     const data = await res.json();
     const grid = document.getElementById("productGrid");
     grid.innerHTML = "";
+    // map dollar prices into INR range 500-2000
+    const prices = data.map(p => Number(p.price || 0));
+    const minP = Math.min(...prices);
+    const maxP = Math.max(...prices);
+    const mapToINR = d => {
+      if (maxP === minP) return 1000;
+      const ratio = (d - minP) / (maxP - minP);
+      return Math.round(500 + ratio * (2000 - 500));
+    };
+
     data.forEach(item => {
+      const inr = mapToINR(item.price);
       grid.innerHTML += `
         <div class="card" data-name="${item.name.toLowerCase()}">
           <img src="${item.image}" alt="${item.name}">
           <h3>${item.name}</h3>
-          <p>$${item.price}</p>
-          <button onclick="addToCart('${item.name}', ${item.price})">Add to Cart</button>
+          <p>₹${inr}</p>
+          <button onclick="addToCart('${item.name}', ${inr})">Add to Cart</button>
         </div>`;
     });
   } catch (e) {
@@ -44,7 +55,7 @@ function openCart() {
   let total = 0;
   cart.forEach((item, idx) => {
     const li = document.createElement("li");
-    li.textContent = `${item.product} - $${item.price}`;
+    li.textContent = `${item.product} - ₹${item.price}`;
     list.appendChild(li);
     total += item.price;
   });
